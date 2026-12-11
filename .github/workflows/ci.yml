@@ -18,7 +18,4 @@ jobs:
     uses: TeamSOBITS/.github/.github/workflows/ros2-ci.yml@main
     with:
       ros_distro: 'humble'
-      colcon_ignore_paths: |
-        intball2_common/intball2_programs
-        intball2_common/intball2_stereo
-      packages_up_to: 'ib2_msgs platform_msgs'
+      require_tests: true
