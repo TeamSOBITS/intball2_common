@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""3DGS撮影スクリプトの経路を、ロボットを動かさずにrvizへ表示する。
+"""
+3DGS撮影スクリプトの経路を、ロボットを動かさずにrvizへ表示する。.
 
 gs_3d_image_picture の経路(locations/gs_capture_waypoints.yaml)を、spawn位置
 (spawn_locations.yaml の ib2_spawn)から始めて、各地点を順に結ぶ。
@@ -42,7 +43,7 @@ SEQUENCE_COLOR_END = (1.0, 0.2, 0.2)
 
 
 def compute_sequence_poses(start_pos, start_rot):
-    """spawnから始めて経路の地点を順に[(ラベル, 位置, 回転行列), ...]で返す。"""
+    """Spawnから始めて経路の地点を順に[(ラベル, 位置, 回転行列), ...]で返す。."""
     poses = [('S', start_pos, start_rot)]
     for i, (_name, pos, rot) in enumerate(load_waypoints(), start=1):
         poses.append((str(i), pos, rot))
@@ -50,7 +51,7 @@ def compute_sequence_poses(start_pos, start_rot):
 
 
 def _gradient(start, end, n):
-    """startからendへn段階で変わる色[r, g, b, 1.0]のリスト。"""
+    """Startからendへn段階で変わる色[r, g, b, 1.0]のリスト。."""
     return [
         tuple(s + (e - s) * (k / max(n - 1, 1)) for s, e in zip(start, end)) + (1.0,)
         for k in range(n)
@@ -58,7 +59,7 @@ def _gradient(start, end, n):
 
 
 def build_path_markers(ns, poses, color_start, color_end):
-    """経路の線・カメラ向きの矢印・ラベル文字のMarkerを作る。"""
+    """経路の線・カメラ向きの矢印・ラベル文字のMarkerを作る。."""
     colors = _gradient(color_start, color_end, len(poses))
     markers = [make_line_strip_marker(
         WAYPOINTS_FRAME, f'{ns}_path', 0, [p for _, p, _ in poses], colors
@@ -80,7 +81,7 @@ def build_path_markers(ns, poses, color_start, color_end):
 
 
 class GsPathPreview(Node):
-    """3DGS撮影経路をMarkerArrayで配信し続けるノード(ロボットは動かさない)。"""
+    """3DGS撮影経路をMarkerArrayで配信し続けるノード(ロボットは動かさない)。."""
 
     def __init__(self):
         super().__init__('gs_path_preview_node')

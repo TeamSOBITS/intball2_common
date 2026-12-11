@@ -11,7 +11,7 @@ from message_filters import ApproximateTimeSynchronizer, Subscriber
 
 
 class BboxCenterDistance(Node):
-    """bboxの中心画素の3D点から、ロボット(カメラ原点)までのユークリッド距離を測る。"""
+    """Bboxの中心画素の3D点から、ロボット(カメラ原点)までのユークリッド距離を測る。."""
 
     def __init__(self):
         super().__init__('bbox_center_distance')
@@ -92,7 +92,7 @@ class BboxCenterDistance(Node):
 
     @staticmethod
     def _pc_to_xyz(msg: PointCloud2) -> np.ndarray:
-        """Organized PointCloud2 を (H, W, 3) の float32 配列に変換する。"""
+        """Organized PointCloud2 を (H, W, 3) の float32 配列に変換する。."""
         offsets = {f.name: f.offset for f in msg.fields}
         dt = np.dtype({
             'names': ['x', 'y', 'z'],

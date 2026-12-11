@@ -1,4 +1,4 @@
-"""モデルをISSに固定し、ISSの動きに追従させるMotion(spawn_modelのデフォルト)。"""
+"""モデルをISSに固定し、ISSの動きに追従させるMotion(spawn_modelのデフォルト)。."""
 from geometry_msgs.msg import Point, Pose
 
 from intball2_programs.spawn.motion.base import Motion

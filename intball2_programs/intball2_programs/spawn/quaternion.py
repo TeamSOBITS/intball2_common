@@ -1,4 +1,4 @@
-"""geometry_msgs/Quaternionを使う姿勢計算(spawn.py/iss_follower.pyで共用)。"""
+"""Geometry_msgs/Quaternionを使う姿勢計算(spawn.py/iss_follower.pyで共用)。."""
 import math
 
 from geometry_msgs.msg import Quaternion

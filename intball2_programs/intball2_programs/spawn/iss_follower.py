@@ -1,4 +1,5 @@
-"""ISSからの相対位置に置いたGazeboモデルを、ISSの動き(ドリフト)に追従させる部品。
+"""
+ISSからの相対位置に置いたGazeboモデルを、ISSの動き(ドリフト)に追従させる部品。.
 
 ISS自体はGazebo world座標上で動くため、spawn後も周期的にISSの現在姿勢と相対位置を
 合成し直し、`/gazebo/set_model_state`を送り続ける必要がある。
@@ -28,7 +29,8 @@ class IssFollower:
         self.iss_pose = None
 
     def wait_until_ready(self, timeout_sec=10.0):
-        """サービスを待ち、ISS姿勢を取得する。timeout_sec以内に取得できなければFalse。
+        """
+        サービスを待ち、ISS姿勢を取得する。timeout_sec以内に取得できなければFalse。.
 
         bridge起動直後などに1回目の呼び出しだけ失敗することがあるため、期限内は再試行する。
         """
@@ -44,18 +46,19 @@ class IssFollower:
         return False
 
     def exists(self, model_name):
-        """model_nameのモデルがGazebo上に存在するか。"""
+        """Model_nameのモデルがGazebo上に存在するか。."""
         return self._get_state.call(model_name) is not None
 
     def request_update(self):
-        """ISS姿勢の更新を非同期に要求する(周期処理の先頭で呼ぶ。反映は次のspin以降)。"""
+        """ISS姿勢の更新を非同期に要求する(周期処理の先頭で呼ぶ。反映は次のspin以降)。."""
         self._get_state.call_async(ISS_MODEL_NAME, self._on_iss_pose)
 
     def _on_iss_pose(self, pose):
         self.iss_pose = pose
 
     def to_world_pose(self, offset=(0.0, 0.0, 0.0), orientation=None):
-        """ISS座標系での位置offsetと姿勢orientationを、world座標のPoseに変換する。
+        """
+        ISS座標系での位置offsetと姿勢orientationを、world座標のPoseに変換する。.
 
         orientation省略時はISSと同じ向き。
         """
@@ -73,7 +76,7 @@ class IssFollower:
         return Pose(position=position, orientation=world_orientation)
 
     def publish(self, model_name, offset=(0.0, 0.0, 0.0), orientation=None):
-        """model_nameを、ISSの現在姿勢から見てoffset/orientationの位置へ移動させる。"""
+        """Model_nameを、ISSの現在姿勢から見てoffset/orientationの位置へ移動させる。."""
         if self.iss_pose is None:
             return
         self._model_state_pub.publish(

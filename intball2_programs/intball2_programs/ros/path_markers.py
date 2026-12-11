@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""経路表示用のvisualization_msgs/Markerを組み立てるヘルパー。"""
+"""経路表示用のvisualization_msgs/Markerを組み立てるヘルパー。."""
 from geometry_msgs.msg import Point
 from std_msgs.msg import ColorRGBA
 from visualization_msgs.msg import Marker
@@ -25,14 +25,14 @@ def _base_marker(frame_id, ns, marker_id, marker_type):
 
 
 def make_delete_all_marker():
-    """以前に表示したマーカーをすべて消すMarker。"""
+    """以前に表示したマーカーをすべて消すMarker。."""
     marker = Marker()
     marker.action = Marker.DELETEALL
     return marker
 
 
 def make_line_strip_marker(frame_id, ns, marker_id, points, colors, width=0.02):
-    """points(各[x, y, z])を順に結ぶ線。colorsは各点の色[r, g, b, a]。"""
+    """Points(各[x, y, z])を順に結ぶ線。colorsは各点の色[r, g, b, a]。."""
     marker = _base_marker(frame_id, ns, marker_id, Marker.LINE_STRIP)
     marker.scale.x = float(width)
     marker.points = [_point(p) for p in points]
@@ -42,7 +42,7 @@ def make_line_strip_marker(frame_id, ns, marker_id, points, colors, width=0.02):
 
 def make_arrow_marker(frame_id, ns, marker_id, start, end, color,
                       shaft_diameter=0.02, head_diameter=0.05):
-    """startからendへ向かう矢印。"""
+    """Startからendへ向かう矢印。."""
     marker = _base_marker(frame_id, ns, marker_id, Marker.ARROW)
     marker.scale.x = float(shaft_diameter)
     marker.scale.y = float(head_diameter)
@@ -53,7 +53,7 @@ def make_arrow_marker(frame_id, ns, marker_id, start, end, color,
 
 
 def make_text_marker(frame_id, ns, marker_id, position, text, color, height=0.1):
-    """positionに常にカメラの方を向く文字を表示する。"""
+    """Positionに常にカメラの方を向く文字を表示する。."""
     marker = _base_marker(frame_id, ns, marker_id, Marker.TEXT_VIEW_FACING)
     marker.pose.position = _point(position)
     marker.scale.z = float(height)

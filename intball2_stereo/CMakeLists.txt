@@ -99,8 +99,12 @@ if(BUILD_TESTING)
     -s ${CMAKE_CURRENT_SOURCE_DIR}/test -p test_stereo_image_proc_depth_adapter.py)
   add_test(NAME summarize_stereo_image_proc_comparison COMMAND ${Python3_EXECUTABLE} -m unittest discover
     -s ${CMAKE_CURRENT_SOURCE_DIR}/test/manual -p test_summarize_stereo_image_proc_comparison.py)
-  set_tests_properties(depth_comparison compare_sim_depth input_capture replay_capture
-    replay_precision refine_replay_precision mesh_reference bridge_transport_probe analyze_depth_edges stereo_image_proc_depth_adapter summarize_stereo_image_proc_comparison PROPERTIES
+  set_tests_properties(
+    depth_comparison compare_sim_depth input_capture replay_capture
+    replay_precision refine_replay_precision mesh_reference
+    bridge_transport_probe analyze_depth_edges
+    stereo_image_proc_depth_adapter summarize_stereo_image_proc_comparison
+    PROPERTIES
     ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1")
   add_executable(test_core_contracts test/core/test_core_contracts.cpp)
   target_link_libraries(test_core_contracts PRIVATE intball2_stereo_core)

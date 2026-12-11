@@ -6,7 +6,8 @@ package_name = 'intball2_programs'
 
 
 def mesh_data_files(root_dir, install_prefix):
-    """root_dir以下をディレクトリ構造を保ったままdata_filesエントリ化する。
+    """
+    Root_dir以下をディレクトリ構造を保ったままdata_filesエントリ化する。.
 
     human_obstacles/portable_objectsのメッシュは自身のディレクトリ配置に対する
     相対URI(meshes/...等)を前提にしているため、glob('*.sdf')のような単純な
@@ -37,12 +38,21 @@ setup(
         ('share/' + package_name + '/rviz', glob('rviz/*.rviz')),
         ('share/' + package_name + '/urdf', glob('urdf/*.urdf')),
         ('share/' + package_name + '/media/meshes/iss', glob('media/meshes/iss/*.dae')),
-        ('share/' + package_name + '/media/meshes/int-ball2', glob('media/meshes/int-ball2/*.dae')),
-        ('share/' + package_name + '/media/materials/textures',
-            glob('media/materials/textures/*.png') + glob('media/materials/textures/*.jpg')),
-        ]
-        + mesh_data_files('media/meshes/human_obstacles', 'share/' + package_name + '/media/meshes/human_obstacles')
-        + mesh_data_files('media/meshes/portable_objects', 'share/' + package_name + '/media/meshes/portable_objects'),
+        (
+            'share/' + package_name + '/media/meshes/int-ball2',
+            glob('media/meshes/int-ball2/*.dae'),
+        ),
+        (
+            'share/' + package_name + '/media/materials/textures',
+            glob('media/materials/textures/*.png') + glob('media/materials/textures/*.jpg'),
+        ),
+    ] + mesh_data_files(
+        'media/meshes/human_obstacles',
+        'share/' + package_name + '/media/meshes/human_obstacles',
+    ) + mesh_data_files(
+        'media/meshes/portable_objects',
+        'share/' + package_name + '/media/meshes/portable_objects',
+    ),
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='rg-msi-03',
@@ -71,7 +81,8 @@ setup(
             'bbox_center_distance = intball2_programs.stereo_points.bbox_center_distance:main',
             'ply_publisher = intball2_programs.gaussian_target.ply_publisher:main',
             'ply_target_extractor = intball2_programs.gaussian_target.ply_target_extractor:main',
-            'ply_candidate_generator = intball2_programs.gaussian_target.ply_candidate_generator:main',
+            'ply_candidate_generator = '
+            'intball2_programs.gaussian_target.ply_candidate_generator:main',
             'gs_3d_image_picture = intball2_programs.gs_capture.gs_3d_image_picture:main',
             'gs_path_preview = intball2_programs.gs_capture.gs_path_preview:main',
             'gs_optimize_path = intball2_programs.gs_capture.gs_optimize_path:main',

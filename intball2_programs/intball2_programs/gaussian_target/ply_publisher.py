@@ -2,12 +2,12 @@ import os
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import PointCloud2, PointField
-from std_msgs.msg import Header
 import open3d as o3d
 import numpy as np
 from ament_index_python.packages import get_package_share_directory
 from .ply_color_utils import read_dc_colors_from_ply
 from .ply_gpu_utils import resolve_device, transform_points, pack_rgb_float32
+
 
 class PlyPublisher(Node):
     def __init__(self):
@@ -23,7 +23,9 @@ class PlyPublisher(Node):
         self.declare_parameter('processing_device', 'cpu')
 
         ply_file_name = self.get_parameter('ply_file').get_parameter_value().string_value
-        requested_device = self.get_parameter('processing_device').get_parameter_value().string_value
+        requested_device = (
+            self.get_parameter('processing_device').get_parameter_value().string_value
+        )
         self.device = resolve_device(requested_device, logger=self.get_logger())
         self.get_logger().info(f'PLY processing device: {self.device}')
 
@@ -32,9 +34,9 @@ class PlyPublisher(Node):
 
         # modelsディレクトリ内のPLYファイルのパスを指定（ファイル名はパラメータで指定可能）
         ply_path = os.path.join(package_share_dir, 'models', ply_file_name)
-        
+
         self.get_logger().info(f'Loading PLY file from: {ply_path}')
-        
+
         if not os.path.exists(ply_path):
             self.get_logger().error(f'PLY file NOT found at {ply_path}!')
             return
@@ -43,12 +45,12 @@ class PlyPublisher(Node):
         pcd = o3d.io.read_point_cloud(ply_path)
         points = np.asarray(pcd.points)
 
-        scale_factor = 0.6 
+        scale_factor = 0.6
         points = points * scale_factor
 
-        roll_deg  = -90.0   # X軸まわりの回転（傾き）
+        roll_deg = -90.0   # X軸まわりの回転（傾き）
         pitch_deg = 10.0   # Y軸まわりの回転（仰俯角）
-        yaw_deg   = 10.0  # Z軸まわりの回転（方位角）
+        yaw_deg = 10.0     # Z軸まわりの回転（方位角）
 
         # ラジアンに変換
         r = np.radians(roll_deg)
@@ -87,7 +89,7 @@ class PlyPublisher(Node):
         # 点群全体に回転＋平行移動を適用（self.deviceに応じてCPU/CUDAを自動切り替え）
         # 計算式: points = points @ R.T + shift  （元コードと同一の式）
         points = transform_points(points, R, shift, device=self.device)
-        
+
         self.get_logger().info(f'Loaded {len(points)} points.')
 
         # 【チェック】PLYファイル自体に色情報があるか判定
@@ -101,7 +103,10 @@ class PlyPublisher(Node):
             colors = np.asarray(pcd.colors)
         else:
             # 元ファイルに色がない場合、プログラムが正常か確認するため、高さ(Z)に応じたグラデーション色を自動生成
-            self.get_logger().warn('PLY file does not contain color information. Generating dummy colors (Z-gradient)...')
+            self.get_logger().warn(
+                'PLY file does not contain color information. '
+                'Generating dummy colors (Z-gradient)...'
+            )
             colors = np.zeros_like(points)
             z_min, z_max = points[:, 2].min(), points[:, 2].max()
             if z_max != z_min:
@@ -151,9 +156,10 @@ class PlyPublisher(Node):
     def timer_callback(self):
         if hasattr(self, 'pc2_msg'):
             self.pc2_msg.header.stamp = self.get_clock().now().to_msg()
-            self.pc2_msg.header.frame_id = 'dock_body' 
+            self.pc2_msg.header.frame_id = 'dock_body'
             # self.pc2_msg.header.frame_id = 'map'
             self.publisher_.publish(self.pc2_msg)
+
 
 def main(args=None):
     rclpy.init(args=args)
@@ -166,6 +172,7 @@ def main(args=None):
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()

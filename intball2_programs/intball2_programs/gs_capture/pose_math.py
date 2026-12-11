@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""3DGS撮影スクリプトで使う姿勢計算(ROSに依存しない)。
+"""
+3DGS撮影スクリプトで使う姿勢計算(ROSに依存しない)。.
 
 回転は3x3回転行列で扱う。rpyの規約は ctl_command_client.quaternion_from_euler と
 同じ内因性Z-Y-X(R = Rz(yaw) * Ry(pitch) * Rx(roll))。
@@ -11,7 +12,7 @@ import numpy as np
 
 
 def quat_to_matrix(x, y, z, w):
-    """クォータニオン[x, y, z, w]を3x3回転行列にする。"""
+    """クォータニオン[x, y, z, w]を3x3回転行列にする。."""
     return np.array([
         [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
         [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
@@ -20,7 +21,7 @@ def quat_to_matrix(x, y, z, w):
 
 
 def matrix_to_quat(rot):
-    """3x3回転行列をクォータニオン[x, y, z, w](w >= 0)にする。"""
+    """3x3回転行列をクォータニオン[x, y, z, w](w >= 0)にする。."""
     m = np.asarray(rot, dtype=float)
     trace = m[0, 0] + m[1, 1] + m[2, 2]
     if trace > 0:
@@ -41,7 +42,7 @@ def matrix_to_quat(rot):
 
 
 def rpy_to_matrix(roll, pitch, yaw):
-    """(roll, pitch, yaw)[rad]から3x3回転行列を返す(URDFのrpyも同じ規約)。"""
+    """(roll, pitch, yaw)[rad]から3x3回転行列を返す(URDFのrpyも同じ規約)。."""
     cr, sr = math.cos(roll), math.sin(roll)
     cp, sp = math.cos(pitch), math.sin(pitch)
     cy, sy = math.cos(yaw), math.sin(yaw)
@@ -52,7 +53,7 @@ def rpy_to_matrix(roll, pitch, yaw):
 
 
 def matrix_to_rpy(rot):
-    """3x3回転行列から(roll, pitch, yaw)[rad]を返す(quaternion_from_eulerの逆変換)。"""
+    """3x3回転行列から(roll, pitch, yaw)[rad]を返す(quaternion_from_eulerの逆変換)。."""
     roll = math.atan2(rot[2, 1], rot[2, 2])
     pitch = math.asin(max(-1.0, min(1.0, -rot[2, 0])))
     yaw = math.atan2(rot[1, 0], rot[0, 0])
@@ -60,7 +61,8 @@ def matrix_to_rpy(rot):
 
 
 def camera_rotation(camera_dir, up_hint):
-    """body +x(camera_main)がcamera_dirを向き、画像の上がup_hint寄りになる回転行列。
+    """
+    Body +x(camera_main)がcamera_dirを向き、画像の上がup_hint寄りになる回転行列。.
 
     bodyは x=前(カメラ), y=右, z=下 の座標系なので、z軸はup_hintの逆向きにする。
     up_hintはcamera_dirと垂直な成分だけを使う(平行だと向きが決まらないので不可)。

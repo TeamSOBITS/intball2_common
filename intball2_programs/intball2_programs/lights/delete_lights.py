@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""照明モデル(ALL_LIGHTS_MODEL_NAME)をdeleteするワンショットコマンド。
+"""
+照明モデル(ALL_LIGHTS_MODEL_NAME)をdeleteするワンショットコマンド。.
 
 通常の消灯操作は`spawn_lights`をCtrl+Cで止めることで行う(常駐終了時に自動delete される)。
 本コマンドは`spawn_lights`が`kill -9`やクラッシュ等で異常終了し、消し忘れた場合の

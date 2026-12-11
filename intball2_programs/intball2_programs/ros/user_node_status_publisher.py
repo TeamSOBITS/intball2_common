@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""platform_msgs/UserNodeStatusを配信する汎用パブリッシャ。"""
+"""Platform_msgs/UserNodeStatusを配信する汎用パブリッシャ。."""
 from platform_msgs.msg import UserNodeStatus
 
 

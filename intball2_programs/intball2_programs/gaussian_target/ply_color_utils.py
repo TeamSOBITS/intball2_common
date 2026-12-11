@@ -23,8 +23,11 @@ SH_C0 = 0.28209479177387814
 
 
 def inspect_ply_vertex_properties(path: str):
-    """PLYヘッダのみを読み、(プロパティ[(名前, 型)]のリスト, フォーマット文字列,
-    頂点数) を返す。本体データは読まないため高速。"""
+    """
+    PLYヘッダのみを読み、(プロパティ[(名前, 型)]のリスト, フォーマット文字列,.
+
+    頂点数) を返す。本体データは読まないため高速。
+    """
     with open(path, 'rb') as f:
         if f.readline().strip() != b'ply':
             raise ValueError(f'PLYファイルではありません: {path}')
@@ -59,19 +62,25 @@ def inspect_ply_vertex_properties(path: str):
 
 
 def read_dc_colors_from_ply(path: str, device: str = 'cpu'):
-    """3DGS形式PLYの f_dc_0/f_dc_1/f_dc_2 を読み出し、SH DC項からRGB
+    """
+    3DGS形式PLYの f_dc_0/f_dc_1/f_dc_2 を読み出し、SH DC項からRGB.
+
     (0.0〜1.0 の Nx3 float32 ndarray) に変換して返す。
 
     f_dc_0/1/2 が存在しない場合（＝3DGS形式ではない場合）は None を返す。
     対応フォーマットは binary_little_endian のみ（3DGS PLYは通常この形式）。
 
-    Args:
-        path: PLYファイルパス。
-        device: 'cpu'（デフォルト、従来通りNumPyで計算）または
-                'cuda'（CuPyが利用可能な場合、色変換(SH_C0*f_dc+0.5のクリップ)を
-                GPU上で計算する）。
-                ※ デフォルト値'cpu'のため、deviceを指定しない既存の呼び出し元の
-                挙動・戻り値は本変更前と完全に同一。
+    Parameters
+    ----------
+    path : str
+        PLYファイルパス。
+    device : str
+        'cpu'（デフォルト、従来通りNumPyで計算）または
+        'cuda'（CuPyが利用可能な場合、色変換(SH_C0*f_dc+0.5のクリップ)を
+        GPU上で計算する）。
+        ※ デフォルト値'cpu'のため、deviceを指定しない既存の呼び出し元の
+        挙動・戻り値は本変更前と完全に同一。
+
     """
     props, fmt, vertex_count = inspect_ply_vertex_properties(path)
     prop_names = {name for name, _ in props}

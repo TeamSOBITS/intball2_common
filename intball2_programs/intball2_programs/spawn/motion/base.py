@@ -1,8 +1,9 @@
-"""spawn後のモデルの動かし方(Motion)の基底クラス。"""
+"""Spawn後のモデルの動かし方(Motion)の基底クラス。."""
 
 
 class Motion:
-    """spawn_modelがspawn直後と周期処理で呼ぶインターフェース。
+    """
+    Spawn_modelがspawn直後と周期処理で呼ぶインターフェース。.
 
     node: rclpyのNode
     iss_follower: ISS姿勢を取得済みのIssFollower
@@ -19,12 +20,12 @@ class Motion:
         self._orientation = orientation
 
     def start(self):
-        """spawn直後に1回呼ぶ。失敗したらFalse。"""
+        """Spawn直後に1回呼ぶ。失敗したらFalse。."""
         return True
 
     def tick(self):
-        """0.1秒周期で呼ぶ。"""
+        """0.1秒周期で呼ぶ。."""
 
     def relative_pose(self):
-        """RViz表示用。iss_body基準のPoseを返す(未取得ならNone)。"""
+        """RViz表示用。iss_body基準のPoseを返す(未取得ならNone)。."""
         raise NotImplementedError

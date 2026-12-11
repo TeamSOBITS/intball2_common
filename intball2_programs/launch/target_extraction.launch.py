@@ -27,12 +27,18 @@ def generate_launch_description():
 
     # --- ply_target_extractor.py 用の3D ROI起動引数 ---
     # デフォルト値はclaude.md Step1の例（x:1.0〜2.0, y:-0.5〜0.5, z:0.3〜1.5）
-    roi_x_min_arg = DeclareLaunchArgument('roi_x_min', default_value='5.0', description='ROI x最小値[m]')
-    roi_x_max_arg = DeclareLaunchArgument('roi_x_max', default_value='7.0', description='ROI x最大値[m]')
-    roi_y_min_arg = DeclareLaunchArgument('roi_y_min', default_value='-0.8', description='ROI y最小値[m]')
-    roi_y_max_arg = DeclareLaunchArgument('roi_y_max', default_value='0.8', description='ROI y最大値[m]')
-    roi_z_min_arg = DeclareLaunchArgument('roi_z_min', default_value='-1.5', description='ROI z最小値[m]')
-    roi_z_max_arg = DeclareLaunchArgument('roi_z_max', default_value='0.3', description='ROI z最大値[m]')
+    roi_x_min_arg = DeclareLaunchArgument(
+        'roi_x_min', default_value='5.0', description='ROI x最小値[m]')
+    roi_x_max_arg = DeclareLaunchArgument(
+        'roi_x_max', default_value='7.0', description='ROI x最大値[m]')
+    roi_y_min_arg = DeclareLaunchArgument(
+        'roi_y_min', default_value='-0.8', description='ROI y最小値[m]')
+    roi_y_max_arg = DeclareLaunchArgument(
+        'roi_y_max', default_value='0.8', description='ROI y最大値[m]')
+    roi_z_min_arg = DeclareLaunchArgument(
+        'roi_z_min', default_value='-1.5', description='ROI z最小値[m]')
+    roi_z_max_arg = DeclareLaunchArgument(
+        'roi_z_max', default_value='0.3', description='ROI z最大値[m]')
 
     # --- ply_candidate_generator.py 用の起動引数 ---
     # candidate_theta_deg（極角のリスト）は配列型のためlaunch引数化が煩雑になるので、
@@ -82,8 +88,10 @@ def generate_launch_description():
         name='ply_candidate_generator',
         output='screen',
         parameters=[{
-            'candidate_radius': ParameterValue(LaunchConfiguration('candidate_radius'), value_type=float),
-            'candidate_phi_step_deg': ParameterValue(LaunchConfiguration('candidate_phi_step_deg'), value_type=float),
+            'candidate_radius': ParameterValue(
+                LaunchConfiguration('candidate_radius'), value_type=float),
+            'candidate_phi_step_deg': ParameterValue(
+                LaunchConfiguration('candidate_phi_step_deg'), value_type=float),
             # candidate_theta_deg はノード側のデフォルト値[45.0, 90.0, 135.0]を使用
         }]
     )

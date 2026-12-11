@@ -83,7 +83,7 @@ class PointCloudDistance(Node):
 
     @staticmethod
     def _parse_xyz(msg: PointCloud2) -> np.ndarray:
-        """PointCloud2 から XYZ を float32 numpy 配列として取り出す。"""
+        """PointCloud2 から XYZ を float32 numpy 配列として取り出す。."""
         # オフセットを field 定義から取得
         offsets = {f.name: f.offset for f in msg.fields}
         if not all(k in offsets for k in ('x', 'y', 'z')):

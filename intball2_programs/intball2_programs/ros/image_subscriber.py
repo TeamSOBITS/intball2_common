@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sensor_msgs/Imageを購読する汎用サブスクライバ。"""
+"""Sensor_msgs/Imageを購読する汎用サブスクライバ。."""
 import rclpy
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
@@ -24,7 +24,7 @@ class ImageSubscriber:
             )
 
     def wait_until_received(self, timeout_sec=5.0):
-        """画像を受信するまで待機し、受信できたか(bool)を返す。"""
+        """画像を受信するまで待機し、受信できたか(bool)を返す。."""
         start = self._node.get_clock().now()
         while self.cv_image is None and rclpy.ok():
             elapsed = (self._node.get_clock().now() - start).nanoseconds / 1e9

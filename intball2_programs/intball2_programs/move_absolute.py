@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""ROS2 (Humble) simple absolute mover.
+"""
+ROS2 (Humble) simple absolute mover.
 
 dock(dock_bodyフレーム)を原点とした絶対座標・絶対姿勢への移動。move_relative.py
 の絶対座標版で、構造は同じ(CtlCommandClient.send_absolute_moveを呼ぶだけ)。

@@ -1,4 +1,6 @@
-"""Noetic側score_managerのローカルモデル(human_obstacles/portable_objects)の
+"""
+Noetic側score_managerのローカルモデル(human_obstacles/portable_objects)の.
+
 spawn用メタ情報とSDF生成処理。
 
 Noetic側の model:// 自己参照URIは GAZEBO_MODEL_PATH からの単純なパス連結で
@@ -47,13 +49,27 @@ CATEGORY_BASE_PATHS = {
 # pose_rpy: (roll, pitch, yaw)[rad]。メッシュ原点姿勢の補正用
 SIM_MODELS = {
     # human_obstacles(旧 HUMAN_FLOAT_MESHES)
-    'float_blue':    {'category': 'human_obstacles', 'mesh': 'float_blue.dae', 'pose_rpy': (3.14159, 0, 0)},
-    'float_orange':  {'category': 'human_obstacles', 'mesh': 'float_orange.dae', 'pose_rpy': (3.14159, 0, 0)},
-    'float_purple':  {'category': 'human_obstacles', 'mesh': 'float_purple.dae', 'pose_rpy': (3.14159, 0, 0)},
-    'float2_blue':   {'category': 'human_obstacles', 'mesh': 'float2_blue.dae', 'pose_rpy': (3.14159, 0, 0)},
-    'float2_green':  {'category': 'human_obstacles', 'mesh': 'float2_green.dae', 'pose_rpy': (3.14159, 0, 0)},
-    'float2_orange': {'category': 'human_obstacles', 'mesh': 'float2_orange.dae', 'pose_rpy': (3.14159, 0, 0)},
-    'float2_purple': {'category': 'human_obstacles', 'mesh': 'float2_purple.dae', 'pose_rpy': (3.14159, 0, 0)},
+    'float_blue': {
+        'category': 'human_obstacles', 'mesh': 'float_blue.dae', 'pose_rpy': (3.14159, 0, 0),
+    },
+    'float_orange': {
+        'category': 'human_obstacles', 'mesh': 'float_orange.dae', 'pose_rpy': (3.14159, 0, 0),
+    },
+    'float_purple': {
+        'category': 'human_obstacles', 'mesh': 'float_purple.dae', 'pose_rpy': (3.14159, 0, 0),
+    },
+    'float2_blue': {
+        'category': 'human_obstacles', 'mesh': 'float2_blue.dae', 'pose_rpy': (3.14159, 0, 0),
+    },
+    'float2_green': {
+        'category': 'human_obstacles', 'mesh': 'float2_green.dae', 'pose_rpy': (3.14159, 0, 0),
+    },
+    'float2_orange': {
+        'category': 'human_obstacles', 'mesh': 'float2_orange.dae', 'pose_rpy': (3.14159, 0, 0),
+    },
+    'float2_purple': {
+        'category': 'human_obstacles', 'mesh': 'float2_purple.dae', 'pose_rpy': (3.14159, 0, 0),
+    },
 
     # portable_objects
     'tape': {
@@ -105,7 +121,7 @@ LOCAL_MESH_CATEGORY_PATHS = {
 
 
 def local_mesh_uri(meta):
-    """rvizのMESH_RESOURCE Marker用に package://intball2_programs/media/meshes/... を返す。"""
+    """RvizのMESH_RESOURCE Marker用に package://intball2_programs/media/meshes/... を返す。."""
     base = LOCAL_MESH_CATEGORY_PATHS[meta['category']]
     folder = meta.get('folder')
     prefix = f'{base}/{folder}/' if folder else f'{base}/'
@@ -127,11 +143,15 @@ ASTROBEE_VISUAL_PARTS = [
 
 
 def astrobee_mesh_uri(part):
-    return f'package://intball2_programs/media/meshes/portable_objects/{ASTROBEE_MESH_FOLDER}/{part["mesh"]}'
+    return (
+        'package://intball2_programs/media/meshes/portable_objects/'
+        f'{ASTROBEE_MESH_FOLDER}/{part["mesh"]}'
+    )
 
 
 def build_sim_model_xml(model_name, meta, collision_enabled):
-    """SIM_MODELS のメタ情報から 1 visual (+ 任意で1 collision) のSDF文字列を組み立てる。
+    """
+    SIM_MODELS のメタ情報から 1 visual (+ 任意で1 collision) のSDF文字列を組み立てる。.
 
     collision_enabled が True のときだけ <collision> を追加する(-c フラグ経由)。
     コリジョンは常にビジュアルと同じメッシュを使う(箱等での近似は行わない)。

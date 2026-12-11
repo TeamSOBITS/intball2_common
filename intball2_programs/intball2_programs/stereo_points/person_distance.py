@@ -89,7 +89,7 @@ class PersonDistance(Node):
 
     @staticmethod
     def _pc_to_xyz(msg: PointCloud2) -> np.ndarray:
-        """Organized PointCloud2 を (H, W, 3) の float32 配列に変換する。"""
+        """Organized PointCloud2 を (H, W, 3) の float32 配列に変換する。."""
         offsets = {f.name: f.offset for f in msg.fields}
         dt = np.dtype({
             'names': ['x', 'y', 'z'],

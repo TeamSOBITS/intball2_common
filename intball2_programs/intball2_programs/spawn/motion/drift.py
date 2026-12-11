@@ -1,4 +1,5 @@
-"""spawn後はGazeboの物理に任せてモデルを漂わせるMotion(spawn_model -d)。
+"""
+Spawn後はGazeboの物理に任せてモデルを漂わせるMotion(spawn_model -d)。.
 
 - world(-dのみの場合): 初速0のまま放置する(score_managerと同じ)。
        ISSから見ると、ISSの回転で流れていく。
@@ -48,7 +49,7 @@ class DriftMotion(Motion):
         return self._set_iss_rest_velocity()
 
     def _set_iss_rest_velocity(self):
-        """ISSに対して静止するよう、spawn位置でのISSの剛体速度を初速として設定する。"""
+        """ISSに対して静止するよう、spawn位置でのISSの剛体速度を初速として設定する。."""
         set_state = SetModelStateServiceClient(self._node)
         if not set_state.wait_for_service(timeout_sec=5.0):
             return False

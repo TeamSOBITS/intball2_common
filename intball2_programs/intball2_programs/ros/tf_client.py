@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tf2のBuffer/TransformListenerを薄くラップするヘルパー。"""
+"""Tf2のBuffer/TransformListenerを薄くラップするヘルパー。."""
 import rclpy
 import tf2_ros
 
@@ -10,11 +10,12 @@ class TFClient:
         self._listener = tf2_ros.TransformListener(self._buffer, node)
 
     def destroy(self):
-        """/tf, /tf_staticの購読をやめる(必要なTFを取得し終えた後の負荷削減用)。"""
+        """/tf, /tf_staticの購読をやめる(必要なTFを取得し終えた後の負荷削減用)。."""
         self._listener.unregister()
 
     def lookup_translation(self, target_frame, source_frame, logger=None):
-        """target_frame から見た source_frame の原点の平行移動[x, y, z]を返す。
+        """
+        Target_frame から見た source_frame の原点の平行移動[x, y, z]を返す。.
 
         取得できない場合はNoneを返す(呼び出し側でフォールバック値を使うこと)。
         """
@@ -34,7 +35,8 @@ class TFClient:
         return [t.x, t.y, t.z]
 
     def lookup_pose(self, target_frame, source_frame, logger=None, allow_zero_stamp=False):
-        """target_frame から見た source_frame の(平行移動[x, y, z], 姿勢[qx, qy, qz, qw])を返す。
+        """
+        Target_frame から見た source_frame の(平行移動[x, y, z], 姿勢[qx, qy, qz, qw])を返す。.
 
         取得できない場合や、listenerがまだ実データを受信しておらずstamp=0の
         ダミー値が返った場合はNoneを返す(呼び出し側でリトライすること)。
@@ -49,7 +51,7 @@ class TFClient:
 
     def lookup_pose_stamped(self, target_frame, source_frame, logger=None,
                             allow_zero_stamp=False):
-        """lookup_pose() と同じ値に、TFの時刻(header.stamp)[s]を加えた3つ組を返す。"""
+        """Lookup_pose() と同じ値に、TFの時刻(header.stamp)[s]を加えた3つ組を返す。."""
         try:
             transform = self._buffer.lookup_transform(
                 target_frame, source_frame, rclpy.time.Time()

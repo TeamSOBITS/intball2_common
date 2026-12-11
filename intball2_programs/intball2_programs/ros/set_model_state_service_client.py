@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gazebo_msgs/SetModelStateサービスを呼び出す汎用クライアント。"""
+"""Gazebo_msgs/SetModelStateサービスを呼び出す汎用クライアント。."""
 import rclpy
 from gazebo_msgs.msg import ModelState
 from gazebo_msgs.srv import SetModelState
@@ -19,7 +19,8 @@ class SetModelStateServiceClient:
         return True
 
     def call(self, model_name, pose, reference_frame, twist=None, timeout_sec=5.0):
-        """model_nameの姿勢(と速度)を同期で設定する。成功したらTrue。
+        """
+        Model_nameの姿勢(と速度)を同期で設定する。成功したらTrue。.
 
         twist省略時は速度0を設定する。
         """

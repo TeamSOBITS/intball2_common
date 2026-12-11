@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""3DGS撮影経路の評価(JPMメッシュのどこが、どの方向から写るか)。ROSに依存しない計算。
+"""
+3DGS撮影経路の評価(JPMメッシュのどこが、どの方向から写るか)。ROSに依存しない計算。.
 
 gs_optimize_path から使う。メッシュの位置は urdf/iss.urdf、カメラの取り付け位置は
 urdf/ib2.urdf、撮影に使うカメラと撮影のきっかけは gs_3d_image_picture の定数を読む
@@ -69,7 +70,7 @@ INTERIOR_GRID = [(x, y, z) for x in (10.3, 10.9, 11.5) for z in (4.3, 4.9, 5.5)
 
 
 def require_mesh_libraries():
-    """メッシュ計算に必要なライブラリが無ければ、入れ方を添えてImportErrorにする。"""
+    """メッシュ計算に必要なライブラリが無ければ、入れ方を添えてImportErrorにする。."""
     if trimesh is None:
         raise ImportError(
             f'trimesh is required for path evaluation ({_TRIMESH_IMPORT_ERROR}). '
@@ -82,7 +83,7 @@ def _share_path(*parts):
 
 
 def _origin(element):
-    """URDFの<origin>から(位置, 回転行列)を返す。"""
+    """URDFの<origin>から(位置, 回転行列)を返す。."""
     origin = element.find('origin')
     xyz = [float(v) for v in origin.get('xyz', '0 0 0').split()]
     rpy = [float(v) for v in origin.get('rpy', '0 0 0').split()]
@@ -90,7 +91,7 @@ def _origin(element):
 
 
 def load_jpm_mesh():
-    """iss.urdf の jpm のメッシュを iss_body フレームに置いて読み、(mesh, 光線計算器)を返す。"""
+    """Iss.urdf の jpm のメッシュを iss_body フレームに置いて読み、(mesh, 光線計算器)を返す。."""
     require_mesh_libraries()
     root = ElementTree.parse(_share_path('urdf', 'iss.urdf')).getroot()
     visual = next(v for v in root.iter('visual') if v.get('name') == JPM_VISUAL_NAME)
@@ -108,7 +109,7 @@ def load_jpm_mesh():
 
 
 def load_camera_mounts(camera_names=None):
-    """ib2.urdf から[(カメラ名, bodyからの位置, bodyからの回転行列), ...]を返す。"""
+    """Ib2.urdf から[(カメラ名, bodyからの位置, bodyからの回転行列), ...]を返す。."""
     camera_names = list(CAMERA_TOPICS) if camera_names is None else camera_names
     root = ElementTree.parse(_share_path('urdf', 'ib2.urdf')).getroot()
     joints = {j.get('name'): j for j in root.iter('joint')}
@@ -116,13 +117,13 @@ def load_camera_mounts(camera_names=None):
 
 
 def direction_bins():
-    """見る方向を区別するための42方向(隣どうし約30度)。"""
+    """見る方向を区別するための42方向(隣どうし約30度)。."""
     require_mesh_libraries()
     return trimesh.creation.icosphere(1).vertices
 
 
 def first_hit(ray, origins, dirs):
-    """各光線が最初にメッシュに当たる距離(当たらなければinf)。"""
+    """各光線が最初にメッシュに当たる距離(当たらなければinf)。."""
     out = np.full(len(origins), np.inf)
     if len(origins) == 0:
         return out
@@ -132,13 +133,13 @@ def first_hit(ray, origins, dirs):
 
 
 def clearance(mesh, points):
-    """各点からメッシュ表面までの最短距離(正確な値)。"""
+    """各点からメッシュ表面までの最短距離(正確な値)。."""
     _, dist, _ = trimesh.proximity.ProximityQuery(mesh).on_surface(np.asarray(points))
     return dist
 
 
 def interior_surface(mesh, ray, n=6000, seed=0):
-    """通路の内側から見える表面の点と法線をn個サンプリングする。"""
+    """通路の内側から見える表面の点と法線をn個サンプリングする。."""
     rng = np.random.default_rng(seed)
     pts, fidx = trimesh.sample.sample_surface(mesh, n * 5, seed=seed)
     box = (pts[:, 1] > SURFACE_Y_RANGE[0]) & (pts[:, 1] < SURFACE_Y_RANGE[1])
@@ -157,7 +158,7 @@ def interior_surface(mesh, ray, n=6000, seed=0):
 
 
 def visible_from(ray, pts, nrm, cam_pos, cam_rot):
-    """カメラ(位置, 回転)から写る点のindexと、点→カメラの単位ベクトルを返す。"""
+    """カメラ(位置, 回転)から写る点のindexと、点→カメラの単位ベクトルを返す。."""
     v = pts - cam_pos
     fwd = v @ cam_rot[:, 0]
     t = math.tan(HALF_FOV_RAD)
@@ -175,23 +176,24 @@ def visible_from(ray, pts, nrm, cam_pos, cam_rot):
 
 
 def camera_poses(mounts, body_pos, body_rot):
-    """ロボットの姿勢から、各カメラの(名前, 位置, 回転行列)を返す。"""
+    """ロボットの姿勢から、各カメラの(名前, 位置, 回転行列)を返す。."""
     return [(name, body_pos + body_rot @ off, body_rot @ rot) for name, off, rot in mounts]
 
 
 def rot_angle(r0, r1):
-    """2つの回転行列の間の回転角[rad]。"""
+    """2つの回転行列の間の回転角[rad]。."""
     return (Rotation.from_matrix(r0).inv() * Rotation.from_matrix(r1)).magnitude()
 
 
 def segment_time(p0, r0, p1, r1):
-    """(p0, r0)から(p1, r1)への移動にかかる時間の見積もり[s]。"""
+    """(p0, r0)から(p1, r1)への移動にかかる時間の見積もり[s]。."""
     dist = np.linalg.norm(np.asarray(p1) - np.asarray(p0))
     return max(dist / LIN_SPEED_MPS, rot_angle(r0, r1) / ROT_SPEED_RADPS, 1.0)
 
 
 def simulate_shots(keys):
-    """keys=[(位置, 回転行列), ...]を順に動いたときの撮影姿勢のリストと総時間[s]。
+    """
+    Keys=[(位置, 回転行列), ...]を順に動いたときの撮影姿勢のリストと総時間[s]。.
 
     gs_3d_image_picture と同じく、前回の撮影から CAPTURE_MIN_DIST_M 以上動いた/
     CAPTURE_MIN_ANGLE_DEG 以上回ったときと、各地点に着いたとき(前回とほぼ同じ姿勢
@@ -221,7 +223,7 @@ def simulate_shots(keys):
 
 
 def region_of(p):
-    """表面の点が通路のどの面か(iss_bodyの座標で大まかに分ける)。"""
+    """表面の点が通路のどの面か(iss_bodyの座標で大まかに分ける)。."""
     x, y, z = p
     if y < -9.8:
         return '奥の壁'
@@ -242,7 +244,8 @@ REGIONS = ['床', '天井', '右の壁', '左の壁', '奥の壁', '手前(入�
 
 
 def evaluate(ray, pts, nrm, mounts, keys):
-    """経路(keys)を撮影したときの評価を返す。
+    """
+    経路(keys)を撮影したときの評価を返す。.
 
     戻り値は(場所ごとの評価の辞書, 総時間[s], 撮影回数)。評価は、写った割合(seen)、
     5枚以上写った割合(five)、3方向以上から写った割合(dirs3)、平均の方向数(dirs_mean)。
@@ -270,7 +273,7 @@ def evaluate(ray, pts, nrm, mounts, keys):
 
 
 def print_table(title, rows, total, n_shots, n_cameras):
-    """evaluate() の結果を表にして表示する。"""
+    """Evaluate() の結果を表にして表示する。."""
     print(f'\n=== {title}  (所要 約{total / 60:.1f} 分, 撮影 {n_shots} 回 x {n_cameras}台 '
           f'= {n_shots * n_cameras} 枚) ===')
     print(f'{"場所":<10}{"面積":>6}{"写った":>8}{"5枚以上":>8}{"3方向以上":>10}{"平均方向数":>10}')

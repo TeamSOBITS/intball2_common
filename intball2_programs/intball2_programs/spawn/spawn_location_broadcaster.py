@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""spawn対象の固定位置(locations/spawn_locations.yaml)をTFとして配信するノード。
+"""
+Spawn対象の固定位置(locations/spawn_locations.yaml)をTFとして配信するノード。.
 
 sobits_intball2_gncのlocation_broadcaster.py(自律移動の経由点専用)と同じ仕組みだが、
 spawn対象の位置管理用として独立して用意する(docs/gazebo_light_spawn_plan.md参照)。

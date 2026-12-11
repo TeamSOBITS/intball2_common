@@ -66,7 +66,8 @@ class SpawnBoxClient(Node):
         return self.iss_follower.to_world_pose(relative_pos, rpy_deg_to_quaternion(*rpy))
 
     def resolve_offset(self, target_frame, manual_offset, timeout_sec=5.0):
-        """iss_bodyから見たtarget_frame原点 + manual_offset を返す。取得できなければNone。
+        """
+        Iss_bodyから見たtarget_frame原点 + manual_offset を返す。取得できなければNone。.
 
         -fのフレーム(iss_bodyやspawn_locations.yamlの位置)はISSに固定されており、
         iss_bodyから見た位置は変わらないため、起動時に1回だけTFから取得する。
@@ -120,7 +121,7 @@ def _local_rotation_quaternion(pose_orientation, rpy_rad):
 
 
 def build_mesh_markers(ns, meta, pose, frame_id, stamp):
-    """SIM_MODELS(tape/ctb_*/float_*)の1メッシュ分のMarkerを返す。"""
+    """SIM_MODELS(tape/ctb_*/float_*)の1メッシュ分のMarkerを返す。."""
     marker = _new_marker(ns, 0, frame_id, stamp, Marker.MESH_RESOURCE)
     marker.mesh_resource = local_mesh_uri(meta)
     marker.mesh_use_embedded_materials = True
@@ -135,7 +136,7 @@ def build_mesh_markers(ns, meta, pose, frame_id, stamp):
 
 
 def build_astrobee_markers(ns, pose, frame_id, stamp):
-    """astrobee_freeflyer(複数visual構成)のMarker一覧を返す。"""
+    """Astrobee_freeflyer(複数visual構成)のMarker一覧を返す。."""
     markers = []
     for idx, part in enumerate(ASTROBEE_VISUAL_PARTS):
         marker = _new_marker(ns, idx, frame_id, stamp, Marker.MESH_RESOURCE)
@@ -150,7 +151,7 @@ def build_astrobee_markers(ns, pose, frame_id, stamp):
 
 
 def build_box_markers(ns, size, pose, frame_id, stamp, color=(0.2, 0.6, 1.0, 0.6)):
-    """メッシュを持たないモデル(box/human/laptop)向けの簡易CUBE表示。"""
+    """メッシュを持たないモデル(box/human/laptop)向けの簡易CUBE表示。."""
     marker = _new_marker(ns, 0, frame_id, stamp, Marker.CUBE)
     marker.scale.x, marker.scale.y, marker.scale.z = size
     marker.pose = pose
@@ -184,7 +185,9 @@ def build_model_xml(template, model_name, size, collision_enabled, fixed_collisi
     if fixed_collision_block is not None:
         collision_block = fixed_collision_block if collision_enabled else ''
     else:
-        collision_block = build_collision_block(size_x, size_y, size_z) if collision_enabled else ''
+        collision_block = (
+            build_collision_block(size_x, size_y, size_z) if collision_enabled else ''
+        )
     return template.format(
         model_name=model_name,
         size_x=size_x,
@@ -203,7 +206,9 @@ def _sdf_model_names():
 
 
 def available_model_names():
-    """-hのhelp文字列用。SIM_MODELS/models/*.sdfを都度読み直すため、
+    """
+    -hのhelp文字列用。SIM_MODELS/models/*.sdfを都度読み直すため、.
+
     どれかに項目が増減すれば次回の-h実行時から自動で反映される。
     照明(iss_light_*)は`spawn_lights`で扱うため対象外。
     """
@@ -212,7 +217,9 @@ def available_model_names():
 
 
 def available_frame_names():
-    """-hのhelp文字列用。spawn_locations.yamlを都度読み直し、照明用フレーム
+    """
+    -hのhelp文字列用。spawn_locations.yamlを都度読み直し、照明用フレーム.
+
     (iss_light_*)は-fの対象として案内する意味が薄いため除外する。
     """
     names = {DEFAULT_FRAME}
@@ -301,7 +308,9 @@ def main():
                 meta = {**meta, 'static': False}
             model_xml = build_sim_model_xml(instance_name, meta, parsed.collision)
         else:
-            fixed_collision_block = ASTROBEE_COLLISION_BLOCK if parsed.model == ASTROBEE_MODEL_NAME else None
+            fixed_collision_block = (
+                ASTROBEE_COLLISION_BLOCK if parsed.model == ASTROBEE_MODEL_NAME else None
+            )
             template = load_model_template(parsed.model)
             if parsed.drift is not None and '<static>true</static>' in template:
                 raise RuntimeError(f'-d cannot be used with static model: {parsed.model}')
@@ -390,7 +399,9 @@ def main():
     finally:
         timer.cancel()
         if marker_count:
-            node.marker_pub.publish(build_delete_markers(instance_name, marker_count, ISS_TF_FRAME))
+            node.marker_pub.publish(
+                build_delete_markers(instance_name, marker_count, ISS_TF_FRAME)
+            )
         print(f'[Cleanup] Attempting to delete model: {instance_name}')
         if node.delete_model(instance_name):
             print(f'[Cleanup] Deleted: {instance_name}')

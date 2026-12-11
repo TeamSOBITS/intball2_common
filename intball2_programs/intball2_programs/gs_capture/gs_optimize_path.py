@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""3DGS撮影の経路(止まる地点と順番)を、JPMメッシュを使って最適化する。
+"""
+3DGS撮影の経路(止まる地点と順番)を、JPMメッシュを使って最適化する。.
 
 1. 通路内の候補位置 x 候補姿勢ごとに、撮影に使うカメラで写る(表面の点, 見る方向)を
    求める(gs_coverage)。
@@ -49,7 +50,7 @@ DIR_WEIGHTS = np.array([1.0, 0.7, 0.5, 0.3, 0.0])
 
 
 def candidate_orientations():
-    """重複を除いた候補の回転行列のリスト。"""
+    """重複を除いた候補の回転行列のリスト。."""
     rots, seen = [], set()
     for d in itertools.product((-1, 0, 1), repeat=3):
         if not any(d):
@@ -66,7 +67,7 @@ def candidate_orientations():
 
 
 def shots_between(p0, q0, positions, quats):
-    """1つの姿勢(p0, q0)から多数の姿勢へ移動したときに増える撮影回数の見積もり。"""
+    """1つの姿勢(p0, q0)から多数の姿勢へ移動したときに増える撮影回数の見積もり。."""
     dist = np.linalg.norm(positions - p0, axis=1)
     ang = 2 * np.arccos(np.clip(np.abs(quats @ q0), 0, 1))
     return np.floor(np.maximum(dist / CAPTURE_MIN_DIST_M,
@@ -74,13 +75,13 @@ def shots_between(p0, q0, positions, quats):
 
 
 def tour_shots(tour):
-    """(位置, クォータニオン)の列を回ったときの撮影回数の見積もり。"""
+    """(位置, クォータニオン)の列を回ったときの撮影回数の見積もり。."""
     return 1 + sum(shots_between(a[0], a[1], b[0][None], b[1][None])[0]
                    for a, b in zip(tour[:-1], tour[1:]))
 
 
 def compute_visibility(ray, pts, nrm, mounts, positions, rots, n_bins):
-    """候補ごとに写る(点, 方向)の番号を1本の配列にまとめて返す。"""
+    """候補ごとに写る(点, 方向)の番号を1本の配列にまとめて返す。."""
     bins_dirs = cov.direction_bins()
     pair_lists, cands = [], []
     for p in positions:
@@ -96,7 +97,7 @@ def compute_visibility(ray, pts, nrm, mounts, positions, rots, n_bins):
 
 
 def greedy_tour(cands, pairs, offsets, lengths, n_pts, n_bins, start, max_shots):
-    """撮影1回あたりの価値が最大の候補を、一番安い場所に挿入していく。"""
+    """撮影1回あたりの価値が最大の候補を、一番安い場所に挿入していく。."""
     cand_pos = np.array([c[0] for c in cands])
     cand_q = np.array([matrix_to_quat(c[1]) for c in cands])
     pair_pts = pairs // n_bins
@@ -134,7 +135,7 @@ def greedy_tour(cands, pairs, offsets, lengths, n_pts, n_bins, start, max_shots)
 
 
 def two_opt(tour):
-    """先頭(スタート地点)を固定したまま、撮影回数が減るように順番を入れ替える。"""
+    """先頭(スタート地点)を固定したまま、撮影回数が減るように順番を入れ替える。."""
     improved = True
     while improved:
         improved = False
