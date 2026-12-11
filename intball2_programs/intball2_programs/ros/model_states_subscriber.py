@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gazebo_msgs/ModelStatesを購読する汎用サブスクライバ。"""
+"""Gazebo_msgs/ModelStatesを購読する汎用サブスクライバ。."""
 import rclpy
 from rclpy.duration import Duration
 from gazebo_msgs.msg import ModelStates
@@ -23,7 +23,7 @@ class ModelStatesSubscriber:
         raise RuntimeError(f'No ModelStates message received within {timeout_sec}s')
 
     def get_pose(self, model_name):
-        """指定モデルの現在姿勢(geometry_msgs/Pose)を返す。未受信/未検出ならNone。"""
+        """指定モデルの現在姿勢(geometry_msgs/Pose)を返す。未受信/未検出ならNone。."""
         if self.model_states is None or model_name not in self.model_states.name:
             return None
         return self.model_states.pose[self.model_states.name.index(model_name)]

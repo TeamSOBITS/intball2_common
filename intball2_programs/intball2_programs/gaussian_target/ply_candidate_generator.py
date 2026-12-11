@@ -1,5 +1,6 @@
 """
-ply_candidate_generator.py
+Ply_candidate_generator.py.
+
 ===========================
 /target_pointcloud (PointCloud2) を購読し、
   1. Bounding Box（中心位置・大きさ）を計算
@@ -82,8 +83,12 @@ class PlyCandidateGenerator(Node):
         ])
 
         radius = self.get_parameter('candidate_radius').get_parameter_value().double_value
-        theta_list_deg = self.get_parameter('candidate_theta_deg').get_parameter_value().double_array_value
-        phi_step_deg = self.get_parameter('candidate_phi_step_deg').get_parameter_value().double_value
+        theta_list_deg = (
+            self.get_parameter('candidate_theta_deg').get_parameter_value().double_array_value
+        )
+        phi_step_deg = (
+            self.get_parameter('candidate_phi_step_deg').get_parameter_value().double_value
+        )
 
         if phi_step_deg <= 0.0:
             self.get_logger().error(
@@ -146,7 +151,8 @@ class PlyCandidateGenerator(Node):
 
     @staticmethod
     def _look_at_quaternion(forward: np.ndarray, up_hint: np.ndarray = None):
-        """forward方向(対象中心への視線)を向くカメラ姿勢のクォータニオン(x,y,z,w)を計算する。
+        """
+        Forward方向(対象中心への視線)を向くカメラ姿勢のクォータニオン(x,y,z,w)を計算する。.
 
         カメラ座標系の割り当て:
             x軸 = right (画像の右方向)
@@ -172,7 +178,7 @@ class PlyCandidateGenerator(Node):
 
     @staticmethod
     def _quaternion_from_matrix(R: np.ndarray):
-        """3x3回転行列からクォータニオン(x,y,z,w)を求める（Shepperdの方法）。"""
+        """3x3回転行列からクォータニオン(x,y,z,w)を求める（Shepperdの方法）。."""
         m00, m01, m02 = R[0]
         m10, m11, m12 = R[1]
         m20, m21, m22 = R[2]

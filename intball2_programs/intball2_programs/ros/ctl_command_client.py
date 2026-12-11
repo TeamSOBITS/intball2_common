@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ib2_msgs/CtlCommandアクションを呼び出す汎用クライアント。"""
+"""Ib2_msgs/CtlCommandアクションを呼び出す汎用クライアント。."""
 import math
 
 import rclpy
@@ -41,7 +41,7 @@ class CtlCommandClient:
         return True
 
     def send_relative_move(self, x, y, z, roll, pitch, yaw):
-        """相対移動ゴールを送信し、結果を受け取るまで同期的に待機する。成功/失敗をboolで返す。"""
+        """相対移動ゴールを送信し、結果を受け取るまで同期的に待機する。成功/失敗をboolで返す。."""
         return self._send_move(
             x, y, z, roll, pitch, yaw,
             frame_id='body',
@@ -49,7 +49,8 @@ class CtlCommandClient:
         )
 
     def send_absolute_move(self, x, y, z, roll, pitch, yaw):
-        """dockを原点とした絶対座標(dock_bodyフレーム)へのゴールを送信する。
+        """
+        Dockを原点とした絶対座標(dock_bodyフレーム)へのゴールを送信する。.
 
         結果を受け取るまで同期的に待機する。成功/失敗をboolで返す。
         """

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""ISS室内照明(iss_light_1〜16)を一斉に点灯し、ISSに追従させ続けるコマンド。
+"""
+ISS室内照明(iss_light_1〜16)を一斉に点灯し、ISSに追従させ続けるコマンド。.
 
 点灯するlightは全て1つのモデル(ALL_LIGHTS_MODEL_NAME)にまとめてspawnするため、
 spawn/delete各1回で一斉に点灯・消灯できる。`-l`で点灯するlightを選べる(省略時は全light)。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gazebo_msgs/DeleteModelサービスを呼び出す汎用クライアント。"""
+"""Gazebo_msgs/DeleteModelサービスを呼び出す汎用クライアント。."""
 import rclpy
 from gazebo_msgs.srv import DeleteModel
 

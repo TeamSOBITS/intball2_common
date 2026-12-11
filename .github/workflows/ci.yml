@@ -3,10 +3,10 @@ name: CI
 on:
   push:
     branches: [humble-devel]
-    paths-ignore: ['**.md', 'imgs/**', 'docs/**', 'LICENSE']
+    paths-ignore: ['**.md', '**.png', '**.jpg', '**.jpeg', '**.gif', '**.svg', 'imgs/**', 'docs/**', 'LICENSE']
   pull_request:
     branches: [humble-devel]
-    paths-ignore: ['**.md', 'imgs/**', 'docs/**', 'LICENSE']
+    paths-ignore: ['**.md', '**.png', '**.jpg', '**.jpeg', '**.gif', '**.svg', 'imgs/**', 'docs/**', 'LICENSE']
   workflow_dispatch:
 
 concurrency:
@@ -14,8 +14,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ci:
-    uses: TeamSOBITS/.github/.github/workflows/ros2-ci.yml@main
+  build-test:
+    uses: TeamSOBITS/.github/.github/workflows/ros2-build-test.yml@main
     with:
       ros_distro: 'humble'
       require_tests: true
+
+  lint:
+    uses: TeamSOBITS/.github/.github/workflows/ros2-lint.yml@main
+    with:
+      ros_distro: 'humble'

@@ -1,4 +1,5 @@
-"""Gazebo上のISSモデル(Noetic側シム)の物理定数。
+"""
+Gazebo上のISSモデル(Noetic側シム)の物理定数。.
 
 値はシム側の設定ファイルから転記したもの。シム側の設定を変えたらここも合わせること
 (docs/drift_spawn_facts.md参照)。

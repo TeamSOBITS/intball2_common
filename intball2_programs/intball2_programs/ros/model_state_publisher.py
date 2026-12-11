@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gazebo_msgs/ModelStateを配信する汎用パブリッシャ。"""
+"""Gazebo_msgs/ModelStateを配信する汎用パブリッシャ。."""
 from gazebo_msgs.msg import ModelState
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""builtin_interfaces/Timeで完了通知を配信する汎用パブリッシャ。"""
+"""Builtin_interfaces/Timeで完了通知を配信する汎用パブリッシャ。."""
 from builtin_interfaces.msg import Time as BITime
 
 

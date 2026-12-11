@@ -4,6 +4,7 @@ from rclpy.node import Node
 from geometry_msgs.msg import Twist, WrenchStamped
 from ib2_msgs.msg import Navigation, IMU
 
+
 class Intball2AdvancedController(Node):
     def __init__(self):
         # ノード名の初期化
@@ -48,28 +49,44 @@ class Intball2AdvancedController(Node):
         ws.header.frame_id = "body"
 
         # --- 平行移動 (力) ---
-        ws.wrench.force.x = self.k_p_lin * (self.target_twist.linear.x - self.current_twist.linear.x) - (self.k_d_lin * self.current_acc['x'])
-        ws.wrench.force.y = self.k_p_lin * (self.target_twist.linear.y - self.current_twist.linear.y) - (self.k_d_lin * self.current_acc['y'])
-        ws.wrench.force.z = self.k_p_lin * (self.target_twist.linear.z - self.current_twist.linear.z) - (self.k_d_lin * self.current_acc['z'])
+        ws.wrench.force.x = (
+            self.k_p_lin * (self.target_twist.linear.x - self.current_twist.linear.x)
+            - (self.k_d_lin * self.current_acc['x'])
+        )
+        ws.wrench.force.y = (
+            self.k_p_lin * (self.target_twist.linear.y - self.current_twist.linear.y)
+            - (self.k_d_lin * self.current_acc['y'])
+        )
+        ws.wrench.force.z = (
+            self.k_p_lin * (self.target_twist.linear.z - self.current_twist.linear.z)
+            - (self.k_d_lin * self.current_acc['z'])
+        )
 
         # --- 回転 (トルク) ---
         ws.wrench.torque.x = self.k_p_ang * (self.target_twist.angular.x - self.current_gyro['x'])
         ws.wrench.torque.y = self.k_p_ang * (self.target_twist.angular.y - self.current_gyro['y'])
         ws.wrench.torque.z = self.k_p_ang * (self.target_twist.angular.z - self.current_gyro['z'])
-        
+
         lin_diff_x = self.target_twist.linear.x - self.current_twist.linear.x
         lin_diff_y = self.target_twist.linear.y - self.current_twist.linear.y
-        
+
         # ROS 2でのロギング
-        self.get_logger().info(f"Target: 0, Current Vel X: {self.current_twist.linear.x:.3f}, Diff X: {lin_diff_x:.3f}")
-        self.get_logger().info(f"Target: 0, Current Vel Y: {self.current_twist.linear.y:.3f}, Diff Y: {lin_diff_y:.3f}")
+        self.get_logger().info(
+            f'Target: 0, Current Vel X: {self.current_twist.linear.x:.3f}, '
+            f'Diff X: {lin_diff_x:.3f}'
+        )
+        self.get_logger().info(
+            f'Target: 0, Current Vel Y: {self.current_twist.linear.y:.3f}, '
+            f'Diff Y: {lin_diff_y:.3f}'
+        )
 
         self.pub.publish(ws)
+
 
 def main(args=None):
     rclpy.init(args=args)
     node = Intball2AdvancedController()
-    
+
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:
@@ -77,6 +94,7 @@ def main(args=None):
     finally:
         node.destroy_node()
         rclpy.try_shutdown()
+
 
 if __name__ == '__main__':
     main()

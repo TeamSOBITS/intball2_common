@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""3DGS(3D Gaussian Splatting)学習データ収集用の撮影+移動シーケンス。
+"""
+3DGS(3D Gaussian Splatting)学習データ収集用の撮影+移動シーケンス。.
 
 ISS船内(きぼう)の通路を経路の地点の順に巡りながら、main(前向き)とステレオの
 right(右横向き)の2台で撮影する。ステレオのleftはrightと5cmしか離れておらず同じ
@@ -122,18 +123,19 @@ def _entry_to_pose(entry):
 
 
 def load_spawn_pose():
-    """spawn_locations.yamlからib2のspawn姿勢(位置, 回転行列)をiss_bodyフレームで読む。"""
+    """Spawn_locations.yamlからib2のspawn姿勢(位置, 回転行列)をiss_bodyフレームで読む。."""
     return _entry_to_pose(_load_locations('spawn_locations.yaml')[SPAWN_LOCATION_NAME])
 
 
 def load_waypoints():
-    """経路の地点を、yamlに書かれた順に[(名前, 位置, 回転行列), ...]で返す。"""
+    """経路の地点を、yamlに書かれた順に[(名前, 位置, 回転行列), ...]で返す。."""
     return [(name, *_entry_to_pose(entry))
             for name, entry in _load_locations(WAYPOINTS_FILE).items()]
 
 
 def save_waypoints(path, waypoints, header=''):
-    """[(名前, 位置, 回転行列), ...]を load_waypoints() で読める形式のyamlに書き出す。
+    """
+    [(名前, 位置, 回転行列), ...]を load_waypoints() で読める形式のyamlに書き出す。.
 
     headerは先頭に書くコメント(各行を'# 'で始めること)。名前の辞書順が巡る順番に
     なるようにしておくこと(yamlはキーの辞書順で書き出す)。
@@ -151,12 +153,13 @@ def save_waypoints(path, waypoints, header=''):
 
 
 def _quat_angle(q0, q1):
-    """2つのクォータニオン[x, y, z, w]の間の回転角[rad]。"""
+    """2つのクォータニオン[x, y, z, w]の間の回転角[rad]。."""
     return 2.0 * math.acos(min(1.0, abs(float(np.dot(q0, q1)))))
 
 
 def travel_time(pos0, quat0, pos1, quat1):
-    """(pos0, quat0)から(pos1, quat1)への移動にかかる時間の見積もり[s]。
+    """
+    (pos0, quat0)から(pos1, quat1)への移動にかかる時間の見積もり[s]。.
 
     ロボットは移動と回転を別々に行うようなので、それぞれの時間を足す。
     """
@@ -166,7 +169,8 @@ def travel_time(pos0, quat0, pos1, quat1):
 
 
 def order_by_travel_time(start_pos, start_quat, poses):
-    """(start_pos, start_quat)から、移動時間が一番短い姿勢へ順に進む順番でposesを並べ替える。
+    """
+    (start_pos, start_quat)から、移動時間が一番短い姿勢へ順に進む順番でposesを並べ替える。.
 
     posesの各要素は(位置[x, y, z], クォータニオン[x, y, z, w])(撮れなかった場所)。
     """
@@ -182,7 +186,7 @@ def order_by_travel_time(start_pos, start_quat, poses):
 
 
 class ThreeDGSImagePicture(Node):
-    """移動量に応じた撮影 + 経路の地点への絶対移動を行うノード。"""
+    """移動量に応じた撮影 + 経路の地点への絶対移動を行うノード。."""
 
     def __init__(self):
         super().__init__('threedgs_image_picture_node')
@@ -223,7 +227,7 @@ class ThreeDGSImagePicture(Node):
                 or math.degrees(_quat_angle(quat, last_quat)) >= min_angle_deg)
 
     def _on_capture_timer(self) -> None:
-        """移動中: 前回の撮影から十分に動いていれば撮る。"""
+        """移動中: 前回の撮影から十分に動いていれば撮る。."""
         if not self._capturing:
             return
         pose = self._lookup_pose()
@@ -232,7 +236,7 @@ class ThreeDGSImagePicture(Node):
             self._capture(pose)
 
     def _capture_on_arrival(self) -> None:
-        """地点に着いたとき: 前回の撮影とほぼ同じ姿勢でなければ撮る。"""
+        """地点に着いたとき: 前回の撮影とほぼ同じ姿勢でなければ撮る。."""
         pose = self._lookup_pose()
         if pose is None:
             self.get_logger().warn('[3dgs] TF not available on arrival, skipping capture')
@@ -241,7 +245,8 @@ class ThreeDGSImagePicture(Node):
             self._capture(pose)
 
     def _capture(self, pose) -> None:
-        """画像がすべて新しければ保存する。古ければ保存せず、撮れなかった場所に記録する。
+        """
+        画像がすべて新しければ保存する。古ければ保存せず、撮れなかった場所に記録する。.
 
         どちらの場合も、撮影のきっかけ(前回の撮影位置)はこの姿勢に更新する。
         """
@@ -258,7 +263,7 @@ class ThreeDGSImagePicture(Node):
         self._save_images(pose)
 
     def _stale_cameras(self, pose_stamp):
-        """新しくない画像のカメラ名のリスト(すべて新しければ空)。"""
+        """新しくない画像のカメラ名のリスト(すべて新しければ空)。."""
         stale = []
         for name, sub in self._subs.items():
             if (sub.cv_image is None or sub.stamp is None
@@ -268,7 +273,7 @@ class ThreeDGSImagePicture(Node):
         return stale
 
     def _save_images(self, pose, reason='') -> None:
-        """すべてのカメラの最新画像を保存する。"""
+        """すべてのカメラの最新画像を保存する。."""
         self._shot_count += 1
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S_%f')[:-3]
         self.get_logger().info(
@@ -284,7 +289,7 @@ class ThreeDGSImagePicture(Node):
                 self.get_logger().warn(f'[3dgs] failed to save {path}')
 
     def _lookup_pose(self):
-        """TFから(位置, 姿勢クォータニオン, TFの時刻[s])を読み取る。取得できなければNone。"""
+        """TFから(位置, 姿勢クォータニオン, TFの時刻[s])を読み取る。取得できなければNone。."""
         pose = self._tf_client.lookup_pose_stamped(TF_REFERENCE_FRAME, TF_TARGET_FRAME)
         if pose is None:
             return None
@@ -292,7 +297,8 @@ class ThreeDGSImagePicture(Node):
         return np.array(pos), np.array(quat), stamp
 
     def _wait_for_start_pose(self, timeout_sec: float = TF_STARTUP_TIMEOUT_SEC) -> bool:
-        """実位置がTFで安定するのを待ってから、原点(spawn)として記録する。
+        """
+        実位置がTFで安定するのを待ってから、原点(spawn)として記録する。.
 
         起動直後の数秒間はissdyn等のプラグインが追いついておらず、TFが原点付近
         の仮の値を返すことがある(stamp=0のダミーとは別物)。そのため最初に取れた
@@ -342,7 +348,8 @@ class ThreeDGSImagePicture(Node):
         return False
 
     def _to_move_frame(self, pos, rot, timeout_sec: float = TF_LOOKUP_TIMEOUT_SEC):
-        """iss_bodyの(位置, 回転行列)をdock_bodyの(x, y, z, roll, pitch, yaw)に変換する。
+        """
+        Iss_bodyの(位置, 回転行列)をdock_bodyの(x, y, z, roll, pitch, yaw)に変換する。.
 
         TF(MOVE_TARGET_FRAME <- WAYPOINTS_FRAME)はURDFの固定関節による静的なTFで
         stamp=0になるため、allow_zero_stamp=Trueで読む。取れない間はリトライし、
@@ -367,7 +374,7 @@ class ThreeDGSImagePicture(Node):
         return None
 
     def _move_to(self, label, position, rot) -> bool:
-        """iss_bodyの(位置, 回転行列)へ絶対移動し、着くまで待つ。"""
+        """Iss_bodyの(位置, 回転行列)へ絶対移動し、着くまで待つ。."""
         target = self._to_move_frame(position, rot)
         if target is None:
             self.get_logger().error(f'[3dgs] {label}: TF lookup failed')
@@ -385,7 +392,7 @@ class ThreeDGSImagePicture(Node):
         return True
 
     def _wait_and_capture(self, timeout_sec: float = REVISIT_IMAGE_WAIT_SEC) -> bool:
-        """止まった状態で、すべてのカメラの新しい画像を待って保存する。撮れたかを返す。"""
+        """止まった状態で、すべてのカメラの新しい画像を待って保存する。撮れたかを返す。."""
         deadline = time.monotonic() + timeout_sec
         while rclpy.ok() and time.monotonic() < deadline:
             rclpy.spin_once(self, timeout_sec=0.1)
@@ -396,7 +403,7 @@ class ThreeDGSImagePicture(Node):
         return False
 
     def _revisit_missed(self) -> bool:
-        """撮れなかった場所へ移動時間が短い順に戻って撮り直す。移動に失敗したらFalseを返す。"""
+        """撮れなかった場所へ移動時間が短い順に戻って撮り直す。移動に失敗したらFalseを返す。."""
         for round_no in range(1, REVISIT_MAX_ROUNDS + 1):
             if not self._missed:
                 return True
@@ -421,7 +428,7 @@ class ThreeDGSImagePicture(Node):
         return True
 
     def run_move_sequence(self) -> bool:
-        """移動量に応じて撮影しながら経路の地点を順に巡り、撮れなかった場所を撮り直す。"""
+        """移動量に応じて撮影しながら経路の地点を順に巡り、撮れなかった場所を撮り直す。."""
         if not self._ctl_client.wait_for_server():
             return False
         if not self._wait_for_start_pose():

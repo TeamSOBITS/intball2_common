@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gazebo_msgs/SpawnModelサービスを呼び出す汎用クライアント。"""
+"""Gazebo_msgs/SpawnModelサービスを呼び出す汎用クライアント。."""
 import rclpy
 from gazebo_msgs.srv import SpawnModel
 

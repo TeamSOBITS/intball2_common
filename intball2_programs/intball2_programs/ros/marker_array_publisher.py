@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""visualization_msgs/MarkerArrayを配信する汎用パブリッシャ。"""
+"""Visualization_msgs/MarkerArrayを配信する汎用パブリッシャ。."""
 from visualization_msgs.msg import MarkerArray
 
 

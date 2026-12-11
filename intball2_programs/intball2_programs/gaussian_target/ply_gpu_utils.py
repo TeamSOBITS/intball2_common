@@ -1,5 +1,6 @@
 """
-ply_gpu_utils.py
+Ply_gpu_utils.py.
+
 ================
 点群の座標変換・色計算をCPU(NumPy)またはGPU(CuPy/CUDA)で切り替えて実行するための
 ユーティリティモジュール。
@@ -25,11 +26,14 @@ except ImportError as e:
 
 
 def is_cuda_available() -> bool:
-    """CuPyがインストールされており、かつCUDA対応GPUが少なくとも1台認識できるかを判定する。
+    """
+    CuPyがインストールされており、かつCUDA対応GPUが少なくとも1台認識できるかを判定する。.
 
-    Returns:
+    Returns
+    -------
         bool: 使用可能なら True。CuPy未インストール／GPUドライバ不整合／
               GPUが存在しない場合は False（例外は投げない）。
+
     """
     if cp is None:
         return False
@@ -41,16 +45,20 @@ def is_cuda_available() -> bool:
 
 
 def resolve_device(requested_device: str, logger=None) -> str:
-    """ユーザーが要求したデバイス名を検証し、実際に使用するデバイス名を返す。
+    """
+    ユーザーが要求したデバイス名を検証し、実際に使用するデバイス名を返す。.
 
-    Args:
+    Args
+    ----
         requested_device: 'cpu' または 'cuda'（大小文字は無視）。
         logger: rclpyのロガー（node.get_logger()）。Noneの場合はprintで代替。
 
-    Returns:
+    Returns
+    -------
         str: 'cpu' または 'cuda'。
              'cuda'が要求されたが利用できない場合は警告を出した上で 'cpu' を返す
              （ノードがクラッシュしないようにするためのフォールバック）。
+
     """
     requested = (requested_device or 'cpu').strip().lower()
 
@@ -77,8 +85,11 @@ def _log_warn(msg: str, logger):
         print(f'[WARN] {msg}')
 
 
-def transform_points(points: np.ndarray, R: np.ndarray, shift: np.ndarray, device: str = 'cpu') -> np.ndarray:
-    """点群座標に回転行列を適用し、平行移動を加える。
+def transform_points(
+    points: np.ndarray, R: np.ndarray, shift: np.ndarray, device: str = 'cpu'
+) -> np.ndarray:
+    """
+    点群座標に回転行列を適用し、平行移動を加える。.
 
     計算式:
         points_out = points @ R.T + shift
@@ -88,14 +99,17 @@ def transform_points(points: np.ndarray, R: np.ndarray, shift: np.ndarray, devic
         points[:, 0] += shift_x  ...
     と全く同じ計算を1つにまとめたもの（式の意味・結果は変更なし）。
 
-    Args:
+    Args
+    ----
         points: (N, 3) 変換前の点群座標（NumPy配列）。
         R: (3, 3) 合成済み回転行列（R_z @ R_y @ R_x）。
         shift: (3,) 平行移動ベクトル [shift_x, shift_y, shift_z]。
         device: 'cpu' または 'cuda'。
 
-    Returns:
+    Returns
+    -------
         (N, 3) 変換後の点群座標（常にNumPy配列。GPU計算時はホストへ転送済み）。
+
     """
     if device == 'cuda' and cp is not None:
         pts_gpu = cp.asarray(points, dtype=cp.float64)
@@ -108,7 +122,9 @@ def transform_points(points: np.ndarray, R: np.ndarray, shift: np.ndarray, devic
 
 
 def pack_rgb_float32(colors: np.ndarray, device: str = 'cpu') -> np.ndarray:
-    """0.0〜1.0のRGB配列(N,3)を、ROS PointCloud2の'rgb'フィールド用に
+    """
+    0.0〜1.0のRGB配列(N,3)を、ROS PointCloud2の'rgb'フィールド用に.
+
     1個のfloat32へビットパックした配列(N,)へ変換する。
 
     計算式（元のply_publisher.pyの処理と同一）:
@@ -118,12 +134,15 @@ def pack_rgb_float32(colors: np.ndarray, device: str = 'cpu') -> np.ndarray:
            （数値変換ではなく、メモリ上の32bitパターンをfloatとして読み替えるだけ。
              ROSの sensor_msgs/PointField.FLOAT32 型で'rgb'を送るための標準的な手法）
 
-    Args:
+    Args
+    ----
         colors: (N, 3) 0.0〜1.0のRGB値。
         device: 'cpu' または 'cuda'。
 
-    Returns:
+    Returns
+    -------
         (N,) float32配列（ビットパックされたRGB）。常にNumPy配列で返す。
+
     """
     if device == 'cuda' and cp is not None:
         colors_gpu = cp.asarray(colors)

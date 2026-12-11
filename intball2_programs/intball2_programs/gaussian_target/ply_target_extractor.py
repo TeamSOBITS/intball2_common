@@ -1,5 +1,6 @@
 """
-ply_target_extractor.py
+Ply_target_extractor.py.
+
 ========================
 /ply_points (PointCloud2) を購読し、3D ROI（直方体領域）の内側にある点だけを
 抽出して /target_pointcloud として再publishするノード。
@@ -62,7 +63,7 @@ class PlyTargetExtractor(Node):
             'publishing "target_pointcloud" and "target_roi_marker".')
 
     def _get_roi(self):
-        """現在のROIパラメータ値を(x_min, x_max, y_min, y_max, z_min, z_max)として取得する。"""
+        """現在のROIパラメータ値を(x_min, x_max, y_min, y_max, z_min, z_max)として取得する。."""
         gp = self.get_parameter
         return (
             gp('roi_x_min').get_parameter_value().double_value,
@@ -110,7 +111,7 @@ class PlyTargetExtractor(Node):
             f'ROI filter: {msg.width} points -> {len(filtered)} points inside ROI.')
 
     def _publish_target_pointcloud(self, filtered: np.ndarray, frame_id: str, stamp):
-        """ROI抽出後の点群を、ply_publisher.pyと同一レイアウトのPointCloud2として送出する。"""
+        """ROI抽出後の点群を、ply_publisher.pyと同一レイアウトのPointCloud2として送出する。."""
         out = PointCloud2()
         out.header.stamp = stamp
         out.header.frame_id = frame_id
@@ -132,8 +133,9 @@ class PlyTargetExtractor(Node):
         self.pub_target.publish(out)
 
     def _publish_roi_marker(self, x_min, x_max, y_min, y_max, z_min, z_max,
-                             frame_id: str, stamp):
-        """ROIの直方体をRViz2で確認するための半透明CUBE Markerを送出する。
+                            frame_id: str, stamp):
+        """
+        ROIの直方体をRViz2で確認するための半透明CUBE Markerを送出する。.
 
         中心位置:
             x_c = (x_min + x_max) / 2

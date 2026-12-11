@@ -1,4 +1,5 @@
-"""ISS室内照明(iss_light_1〜16)のspawn用メタ情報とSDF生成処理。
+"""
+ISS室内照明(iss_light_1〜16)のspawn用メタ情報とSDF生成処理。.
 
 方式は docs/gazebo_light_sources.md の「方式B」(モデルの<link>内に<light>タグを
 埋め込んでspawn_sdf_modelでspawnする)を採用。pose/diffuse/attenuation/direction/
@@ -44,7 +45,8 @@ ALL_LIGHTS_MODEL_NAME = 'iss_lights'
 
 
 def build_lights_model_xml(light_names, spawn_locations):
-    """light_namesの<light>を1リンク内に並べた、ALL_LIGHTS_MODEL_NAMEのSDF文字列を組み立てる。
+    """
+    Light_namesの<light>を1リンク内に並べた、ALL_LIGHTS_MODEL_NAMEのSDF文字列を組み立てる。.
 
     モデル原点をISS(iss_body)に一致させて置く前提で、各<light>のposeには
     spawn_locations(iss_bodyからの相対オフセット)のtranslationをそのまま使う。
@@ -68,7 +70,8 @@ def build_lights_model_xml(light_names, spawn_locations):
 
 
 def _build_light_xml(light_name, meta, translation):
-    """<light>要素1つ分のSDF文字列を組み立てる。
+    """
+    <light>要素1つ分のSDF文字列を組み立てる。.
 
     metaは現状未使用(全て共通値)だが、将来の個別上書きに備えて引数として受け取る。
     """

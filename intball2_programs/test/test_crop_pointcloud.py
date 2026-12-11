@@ -34,7 +34,7 @@ def _make_cloud(points, frame_id='cameraL_optical_frame'):
 
 
 def test_filter_removes_negative_z():
-    """z < -0.1 の点が除去される。"""
+    """Z < -0.1 の点が除去される。."""
     cloud = _make_cloud([[0.0, 0.0, 1.0], [0.0, 0.0, -1.0]])
     result = filter_pointcloud(cloud, -2.0, 2.0, -2.0, 2.0, -0.1, 5.0)
     pts = read_points_numpy(result, field_names=['x', 'y', 'z'], skip_nans=True)
@@ -43,7 +43,7 @@ def test_filter_removes_negative_z():
 
 
 def test_filter_removes_out_of_range_x():
-    """x > 2.0 の点が除去される。"""
+    """X > 2.0 の点が除去される。."""
     cloud = _make_cloud([[0.0, 0.0, 1.0], [3.0, 0.0, 1.0]])
     result = filter_pointcloud(cloud, -2.0, 2.0, -2.0, 2.0, -0.1, 5.0)
     pts = read_points_numpy(result, field_names=['x', 'y', 'z'], skip_nans=True)
@@ -52,7 +52,7 @@ def test_filter_removes_out_of_range_x():
 
 
 def test_filter_empty_cloud():
-    """空の点群を渡してもクラッシュしない。"""
+    """空の点群を渡してもクラッシュしない。."""
     cloud = _make_cloud([])
     result = filter_pointcloud(cloud, -2.0, 2.0, -2.0, 2.0, -0.1, 5.0)
     pts = read_points_numpy(result, field_names=['x', 'y', 'z'], skip_nans=True)
@@ -60,7 +60,7 @@ def test_filter_empty_cloud():
 
 
 def test_filter_preserves_frame_id():
-    """フィルタ後も header.frame_id が保持される。"""
+    """フィルタ後も header.frame_id が保持される。."""
     cloud = _make_cloud([[0.0, 0.0, 1.0]], frame_id='cameraL_optical_frame')
     result = filter_pointcloud(cloud, -2.0, 2.0, -2.0, 2.0, -0.1, 5.0)
     assert result.header.frame_id == 'cameraL_optical_frame'

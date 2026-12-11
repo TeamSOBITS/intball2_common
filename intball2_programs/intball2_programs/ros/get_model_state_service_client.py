@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gazebo_msgs/GetModelStateサービスを呼び出す汎用クライアント。"""
+"""Gazebo_msgs/GetModelStateサービスを呼び出す汎用クライアント。."""
 import rclpy
 from gazebo_msgs.srv import GetModelState
 
@@ -18,7 +18,7 @@ class GetModelStateServiceClient:
         return True
 
     def call(self, model_name, relative_entity_name='world', timeout_sec=5.0):
-        """model_nameの姿勢(geometry_msgs/Pose)を同期で返す。モデルが無い/タイムアウトならNone。"""
+        """Model_nameの姿勢(geometry_msgs/Pose)を同期で返す。モデルが無い/タイムアウトならNone。."""
         future = self._cli.call_async(self._build_request(model_name, relative_entity_name))
         rclpy.spin_until_future_complete(self._node, future, timeout_sec=timeout_sec)
         if future.result() is None:
@@ -28,7 +28,8 @@ class GetModelStateServiceClient:
         return res.pose if res.success else None
 
     def call_async(self, model_name, on_pose, relative_entity_name='world'):
-        """model_nameの姿勢を非同期に要求し、取得できたらon_pose(pose)を呼ぶ。
+        """
+        Model_nameの姿勢を非同期に要求し、取得できたらon_pose(pose)を呼ぶ。.
 
         前回の要求が未完了なら何もしない(応答が遅いときに要求を積み上げないため)。
         応答はnodeをspinしている間に処理される。
