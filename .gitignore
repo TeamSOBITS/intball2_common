@@ -1,6 +1,5 @@
 .claude/
 .gemini/
-.github/
 ./models/*.ply
 openspec/
 /tmp
