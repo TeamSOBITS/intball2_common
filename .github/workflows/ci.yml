@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [humble-devel]
+    paths-ignore: ['**.md', 'imgs/**', 'docs/**', 'LICENSE']
+  pull_request:
+    branches: [humble-devel]
+    paths-ignore: ['**.md', 'imgs/**', 'docs/**', 'LICENSE']
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: TeamSOBITS/.github/.github/workflows/ros2-ci.yml@main
+    with:
+      ros_distro: 'humble'
+      colcon_ignore_paths: |
+        intball2_common/intball2_programs
+        intball2_common/intball2_stereo
+      packages_up_to: 'ib2_msgs platform_msgs'
