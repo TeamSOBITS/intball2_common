@@ -262,23 +262,6 @@ ros2 launch intball2_stereo stereo.launch.py
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 
-### PLYファイルの表示方法
-3D Gaussian Splattingで作成したPLYファイルを点群情報として表示することができる
-```sh
-ros2 launch intball2_programs ply_display.launch.py
-```
-
-パブリッシャーのみを起動する場合
-```sh
-ros2 run intball2_programs ply_publisher 
-```
-```sh
-# modelsディレクトリ内のPLYファイルのパスを指定
-ply_path = os.path.join(package_share_dir, 'models', 'iss_30000.ply')
-```
-
-<p align="right">(<a href="#readme-top">上に戻る</a>)</p>
-
 ## マイルストーン
 
 現時点のバグや新規機能の依頼を確認するために[Issueページ](https://github.com/TeamSOBITS/intball2_common/issues)をご覧ください．

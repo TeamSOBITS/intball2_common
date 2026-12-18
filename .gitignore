@@ -1,9 +1,7 @@
 .claude/
 .gemini/
-./models/*.ply
 openspec/
 /tmp
 /.vscode
 __pycache__/
 *.pyc*.ply
-3dgs_pictures/

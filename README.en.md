@@ -263,23 +263,6 @@ For details (precision profile, parameters, topics), see [intball2_stereo/README
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-### Displaying PLY files
-PLY files produced by 3D Gaussian Splatting can be displayed as point cloud data.
-```sh
-ros2 launch intball2_programs ply_display.launch.py
-```
-
-To launch only the publisher
-```sh
-ros2 run intball2_programs ply_publisher 
-```
-```sh
-# Specify the path of the PLY file inside the models directory
-ply_path = os.path.join(package_share_dir, 'models', 'iss_30000.ply')
-```
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
 ## Milestones
 
 See the [Issues page](https://github.com/TeamSOBITS/intball2_common/issues) for current bugs and feature requests.
