@@ -44,6 +44,16 @@ BOX_MARKER_COLOR = (1.0, 0.45, 0.0, 1.0)
 # 専用テンプレート(models/astrobee_freeflyer.sdf)を使う(sim_models.py参照)。
 ASTROBEE_MODEL_NAME = 'astrobee_freeflyer'
 
+# laptop は Gazebo には models/laptop.sdf(Gazebo Fuel の Travel_Mate_P_series_Notebook を include)
+# で置く。RViz の Marker 用に同じモデルのメッシュを media/meshes/portable_objects に置いてあり、
+# build_mesh_markers でそれを描く(sdf では include の姿勢が 0 なので、回転の補正は要らない)。
+LAPTOP_MODEL_NAME = 'laptop'
+LAPTOP_MESH_META = {
+    'category': 'portable_objects',
+    'folder': 'Travel_Mate_P_series_Notebook',
+    'mesh': 'meshes/model.obj',
+}
+
 
 class SpawnBoxClient(Node):
     def __init__(self):
@@ -120,7 +130,7 @@ def _local_rotation_quaternion(pose_orientation, rpy_rad):
 
 
 def build_mesh_markers(ns, meta, pose, frame_id, stamp):
-    """SIM_MODELS(tape/ctb_*/float_*)の1メッシュ分のMarkerを返す。"""
+    """SIM_MODELS(tape/ctb_*/float_*)とlaptopの1メッシュ分のMarkerを返す。"""
     marker = _new_marker(ns, 0, frame_id, stamp, Marker.MESH_RESOURCE)
     marker.mesh_resource = local_mesh_uri(meta)
     marker.mesh_use_embedded_materials = True
@@ -150,7 +160,7 @@ def build_astrobee_markers(ns, pose, frame_id, stamp):
 
 
 def build_box_markers(ns, size, pose, frame_id, stamp, color=(0.2, 0.6, 1.0, 0.6)):
-    """メッシュを持たないモデル(box/human/laptop)向けの簡易CUBE表示。"""
+    """メッシュを持たないモデル(box/human)向けの簡易CUBE表示。"""
     marker = _new_marker(ns, 0, frame_id, stamp, Marker.CUBE)
     marker.scale.x, marker.scale.y, marker.scale.z = size
     marker.pose = pose
@@ -347,6 +357,10 @@ def main():
         meta = SIM_MODELS[parsed.model]
         build_markers = lambda pose, stamp: build_mesh_markers(  # noqa: E731
             instance_name, meta, pose, ISS_TF_FRAME, stamp
+        )
+    elif parsed.model == LAPTOP_MODEL_NAME:
+        build_markers = lambda pose, stamp: build_mesh_markers(  # noqa: E731
+            instance_name, LAPTOP_MESH_META, pose, ISS_TF_FRAME, stamp
         )
     elif parsed.model == ASTROBEE_MODEL_NAME:
         build_markers = lambda pose, stamp: build_astrobee_markers(  # noqa: E731
